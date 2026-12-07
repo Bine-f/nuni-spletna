@@ -13,7 +13,7 @@ content:
       - { name: vloga, label: Vloga pod imenom, type: string }
       - { name: ime, label: Ime in priimek, type: string }
       - { name: moto_1, label: Moto (prvi del), type: string }
-      - { name: moto_2, label: Moto (drugi del, oranžno), type: string }
+      - { name: moto_2, label: Moto (drugi del, poudarjeno), type: string }
       - { name: slika, label: Glavna fotografija, type: image }
       - name: zadnji_rezultat
         label: Zadnji rezultat
@@ -159,8 +159,7 @@ content:
         type: object
         list: true
         fields:
-          - { name: ime, label: Plan, type: string }
-          - { name: trajanje, label: Trajanje, type: string }
+          - { name: trajanje, label: Trajanje (npr. 8 tednov), type: string }
           - { name: cena, label: Cena, type: string }
       - name: koraki
         label: Kako poteka sodelovanje

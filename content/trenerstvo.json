@@ -24,16 +24,12 @@
       "opis": "Sports Physiology, Švedska"
     },
     {
-      "vrednost": "1.",
+      "vrednost": "Zmaga",
       "opis": "Challenge Peguera-Mallorca 2026, profesionalci"
     },
     {
       "vrednost": "2024",
       "opis": "Triatlonec leta v Sloveniji"
-    },
-    {
-      "vrednost": "Laktat",
-      "opis": "Testiranje z lastno opremo"
     }
   ],
   "paketi_naslov": "Izberi stopnjo podpore",
@@ -85,20 +81,17 @@
   ],
   "popusti": "Ustanovni športniki 2027: prvih 5, ki začnejo do 31. januarja 2027, ima prve 3 mesece 15 % popusta. Ob plačilu 3 mesecev vnaprej velja 10 % popusta.",
   "plani_naslov": "Plani treningov",
-  "plani_besedilo": "Strokovno pripravljen plan po nižji ceni, za športnike, ki trenirajo samostojno. Dobiš ga v TrainingPeaks ali kot PDF, z navodili za določitev lastnih con. Plan se med izvajanjem ne prilagaja.",
+  "plani_besedilo": "Strokovno pripravljen plan po nižji ceni, za športnike, ki trenirajo samostojno. Izbereš trajanje in šport: triatlon, tek, kolesarjenje ali kondicijsko pripravo. Plan dobiš v TrainingPeaks ali kot PDF, z navodili za določitev lastnih con. Med izvajanjem se ne prilagaja.",
   "plani": [
     {
-      "ime": "Zimska baza (triatlon, tek ali kolo)",
       "trajanje": "8 tednov",
       "cena": "49 €"
     },
     {
-      "ime": "Olimpijska razdalja, 10 km ali polmaraton",
       "trajanje": "12 tednov",
       "cena": "79 €"
     },
     {
-      "ime": "70.3 ali maraton",
       "trajanje": "16 tednov",
       "cena": "99 €"
     }

@@ -217,12 +217,12 @@ def coach_offer(d):
   <div class="pkgs">{cards}</div>{note}
 </div></section>'''
     if d.get('plani'):
-        rows = ''.join(f'<tr><td>{e(x["ime"])}</td><td class="num">{e(x["trajanje"])}</td><td class="num">{e(x["cena"])}</td></tr>' for x in d['plani'])
+        cards = ''.join(f'<div><span>Plan</span><b>{e(x["trajanje"])}</b><em>{e(x["cena"])}</em></div>' for x in d['plani'])
         out += f'''
 <section class="results"><div class="wrap">
   <p class="eyebrow">Brez sprotnega vodenja</p><h2>{e(d.get('plani_naslov'))}</h2>
   <p class="lead" style="margin-top:22px">{e(d.get('plani_besedilo'))}</p>
-  <div class="tbl-wrap"><table class="plans"><thead><tr><th>Plan</th><th>Trajanje</th><th>Cena</th></tr></thead><tbody>{rows}</tbody></table></div>
+  <div class="next plans">{cards}</div>
 </div></section>'''
     if d.get('koraki') or d.get('pogoji'):
         steps = ''.join(f'<li><b>{e(x["naslov"])}</b><span>{e(x["besedilo"])}</span></li>' for x in d.get('koraki') or [])
