@@ -132,8 +132,45 @@ content:
           - { name: naslov, label: Naslov, type: string }
           - { name: besedilo, label: Besedilo, type: string }
       - { name: slika_ob_besedilu, label: Slika ob besedilu, type: image }
+      - name: dokazi
+        label: Dokazi strokovnosti (pasica pod uvodom)
+        type: object
+        list: true
+        fields:
+          - { name: vrednost, label: Velik napis (npr. MSc), type: string }
+          - { name: opis, label: Opis, type: string }
       - { name: paketi_naslov, label: Paketi in cene (naslov), type: string }
       - { name: paketi_besedilo, label: Paketi in cene (besedilo), type: text }
+      - name: paketi
+        label: Paketi
+        type: object
+        list: true
+        fields:
+          - { name: ime, label: Ime paketa, type: string }
+          - { name: cena, label: Cena na mesec (npr. 180 €), type: string }
+          - { name: za_koga, label: Za koga, type: text }
+          - { name: priporoceno, label: Označi kot priporočeno, type: boolean }
+          - { name: vkljuceno, label: Kaj vključuje, type: string, list: true }
+      - { name: popusti, label: Popusti (pod paketi), type: text }
+      - { name: plani_naslov, label: Plani brez vodenja (naslov), type: string }
+      - { name: plani_besedilo, label: Plani brez vodenja (besedilo), type: text }
+      - name: plani
+        label: Plani brez vodenja
+        type: object
+        list: true
+        fields:
+          - { name: ime, label: Plan, type: string }
+          - { name: trajanje, label: Trajanje, type: string }
+          - { name: cena, label: Cena, type: string }
+      - name: koraki
+        label: Kako poteka sodelovanje
+        type: object
+        list: true
+        fields:
+          - { name: naslov, label: Korak, type: string }
+          - { name: besedilo, label: Opis, type: string }
+      - { name: pogoji, label: Pogoji (odstavke loči s prazno vrstico), type: text }
+      - { name: poziv, label: Poziv na dnu strani, type: string }
 
   - name: partnerji
     label: Partnerji

@@ -188,14 +188,56 @@ def page_coach():
     <p class="eyebrow">Trenerstvo</p><h2>{e(d['podnaslov'])}</h2>
     <div class="prose" style="margin-top:22px">{paras(d['besedilo'])}</div>
     <ul class="pillars">{pillars}</ul>
-    <div class="cta"><a class="btn primary" href="kontakt.html">Piši mi za sodelovanje</a></div>
+    <div class="cta"><a class="btn primary" href="#paketi">Poglej pakete</a><a class="btn" href="kontakt.html">Brezplačen posvet</a></div>
   </div>
   <img src="{img(d['slika_ob_besedilu'])}" alt="" loading="lazy">
-</div></section>
-<section class="band"><div class="wrap">
-  <div><p class="eyebrow">Paketi in cene</p><h2>{e(d['paketi_naslov'])}</h2></div>
-  <div class="prose" style="max-width:40ch;color:var(--muted)">{paras(d['paketi_besedilo'])}</div>
+</div></section>''' + coach_offer(d)
+
+
+def coach_offer(d):
+    """Dokazi strokovnosti, paketi, plani, potek in pogoji na strani Trenerstvo."""
+    out = ''
+    if d.get('dokazi'):
+        creds = ''.join(f'<div><b>{e(x["vrednost"])}</b><span>{e(x["opis"])}</span></div>' for x in d['dokazi'])
+        out += f'\n<section class="band creds-band" aria-label="Kdo te bo vodil"><div class="wrap"><div class="creds">{creds}</div></div></section>'
+    if d.get('paketi'):
+        cards = ''
+        for p in d['paketi']:
+            feat = bool(p.get('priporoceno'))
+            items = ''.join(f'<li>{e(x)}</li>' for x in p.get('vkljuceno') or [])
+            badge = '<p class="badge">Priporočeno</p>' if feat else ''
+            cards += (f'<article class="pkg{" featured" if feat else ""}">{badge}<h3>{e(p["ime"])}</h3>'
+                      f'<p class="price">{e(p["cena"])}<small> / mesec</small></p><p class="for">{e(p.get("za_koga"))}</p>'
+                      f'<ul>{items}</ul><a class="btn{" primary" if feat else ""}" href="kontakt.html">Izberi {e(p["ime"])}</a></article>')
+        note = f'<p class="note">{e(d["popusti"])}</p>' if d.get('popusti') else ''
+        out += f'''
+<section id="paketi"><div class="wrap">
+  <p class="eyebrow">Paketi in cene</p><h2>{e(d.get('paketi_naslov'))}</h2>
+  <p class="lead" style="margin-top:22px">{e(d.get('paketi_besedilo'))}</p>
+  <div class="pkgs">{cards}</div>{note}
 </div></section>'''
+    if d.get('plani'):
+        rows = ''.join(f'<tr><td>{e(x["ime"])}</td><td class="num">{e(x["trajanje"])}</td><td class="num">{e(x["cena"])}</td></tr>' for x in d['plani'])
+        out += f'''
+<section class="results"><div class="wrap">
+  <p class="eyebrow">Brez sprotnega vodenja</p><h2>{e(d.get('plani_naslov'))}</h2>
+  <p class="lead" style="margin-top:22px">{e(d.get('plani_besedilo'))}</p>
+  <div class="tbl-wrap"><table class="plans"><thead><tr><th>Plan</th><th>Trajanje</th><th>Cena</th></tr></thead><tbody>{rows}</tbody></table></div>
+</div></section>'''
+    if d.get('koraki') or d.get('pogoji'):
+        steps = ''.join(f'<li><b>{e(x["naslov"])}</b><span>{e(x["besedilo"])}</span></li>' for x in d.get('koraki') or [])
+        out += f'''
+<section><div class="wrap split" style="align-items:start">
+  <div><p class="eyebrow">Kako poteka</p><h2>Od posveta do prvega plana</h2><ol class="steps">{steps}</ol></div>
+  <div><p class="eyebrow">Pogoji</p><h2>Brez vezave</h2><div class="prose" style="margin-top:22px;color:var(--muted)">{paras(d.get('pogoji'))}</div></div>
+</div></section>'''
+    if d.get('poziv'):
+        out += f'''
+<section class="band"><div class="wrap">
+  <h2>{e(d['poziv'])}</h2>
+  <div class="cta" style="margin-top:0"><a class="btn primary" href="kontakt.html">Rezerviraj brezplačen posvet</a></div>
+</div></section>'''
+    return out
 
 
 def page_partners():
