@@ -218,3 +218,140 @@ content:
       - { name: instagram, label: Instagram (povezava), type: string }
       - { name: strava, label: Strava (povezava), type: string }
       - { name: web3forms_kljuc, label: Web3Forms ključ za obrazec, type: string }
+
+  # ---------------- ANGLEŠKA VERZIJA (matevznunar.si/en/) ----------------
+  # Tukaj so samo besedila. Fotografije, rezultati, partnerji in kontakti se vzamejo iz slovenske verzije.
+  # Datumi in imena državnih prvenstev v rezultatih se prevedejo samodejno.
+  - name: domov_en
+    label: "EN · Home"
+    type: file
+    path: content/en/domov.json
+    fields:
+      - { name: vloga, label: Role under the name, type: string }
+      - { name: moto_1, label: Motto (first part), type: string }
+      - { name: moto_2, label: Motto (second part, highlighted), type: string }
+      - name: zadnji_rezultat
+        label: Latest result
+        type: object
+        fields:
+          - { name: datum, label: Date, type: string }
+          - { name: naslov, label: Title, type: string }
+          - { name: opis, label: Short description, type: string }
+      - { name: uvod_naslov, label: Intro title, type: string }
+      - { name: uvod, label: Intro text, type: text }
+      - { name: kartica_zgodba, label: Card My story, type: object, fields: [{ name: besedilo, label: Text, type: text }] }
+      - { name: kartica_rezultati, label: Card Results, type: object, fields: [{ name: besedilo, label: Text, type: text }] }
+      - { name: kartica_trenerstvo, label: Card Coaching, type: object, fields: [{ name: besedilo, label: Text, type: text }] }
+      - { name: pasica, label: Partner banner title, type: string }
+
+  - name: zgodba_en
+    label: "EN · My story"
+    type: file
+    path: content/en/zgodba.json
+    fields:
+      - { name: naslov, label: Page title, type: string }
+      - name: poglavja
+        label: Chapters (same order as in Slovenian)
+        type: object
+        list: true
+        fields:
+          - { name: oznaka, label: Label (e.g. years), type: string }
+          - { name: naslov, label: Chapter title, type: string }
+          - { name: besedilo, label: Text (separate paragraphs with an empty line), type: text }
+      - name: razdalja
+        label: Distance box
+        type: object
+        fields:
+          - { name: plavanje, label: Swim, type: string }
+          - { name: kolo, label: Bike, type: string }
+          - { name: tek, label: Run, type: string }
+          - { name: cas, label: Time, type: string }
+
+  - name: rezultati_en
+    label: "EN · Results"
+    type: file
+    path: content/en/rezultati.json
+    fields:
+      - { name: naslov, label: Page title, type: string }
+      - { name: drzavna_naslov, label: Second table title, type: string }
+      - { name: sezona_naslov, label: Upcoming races title, type: string }
+      - { name: opomba, label: Note under races, type: string }
+
+  - name: trenerstvo_en
+    label: "EN · Coaching"
+    type: file
+    path: content/en/trenerstvo.json
+    fields:
+      - { name: naslov, label: Page title, type: string }
+      - { name: podnaslov, label: Subtitle, type: string }
+      - { name: besedilo, label: Text (separate paragraphs with an empty line), type: text }
+      - name: stebri
+        label: Highlights
+        type: object
+        list: true
+        fields:
+          - { name: naslov, label: Title, type: string }
+          - { name: besedilo, label: Text, type: string }
+      - name: dokazi
+        label: Credentials banner
+        type: object
+        list: true
+        fields:
+          - { name: vrednost, label: Big label, type: string }
+          - { name: opis, label: Description, type: string }
+      - { name: paketi_naslov, label: Packages title, type: string }
+      - { name: paketi_besedilo, label: Packages text, type: text }
+      - name: paketi
+        label: Packages
+        type: object
+        list: true
+        fields:
+          - { name: ime, label: Package name, type: string }
+          - { name: cena, label: Price per month (e.g. €180), type: string }
+          - { name: za_koga, label: Who it is for, type: text }
+          - { name: priporoceno, label: Mark as recommended, type: boolean }
+          - { name: vkljuceno, label: What it includes, type: string, list: true }
+      - { name: popusti, label: Discounts, type: text }
+      - { name: plani_naslov, label: Plans title, type: string }
+      - { name: plani_besedilo, label: Plans text, type: text }
+      - name: plani
+        label: Plans
+        type: object
+        list: true
+        fields:
+          - { name: trajanje, label: Duration (e.g. 8 weeks), type: string }
+          - { name: cena, label: Price, type: string }
+      - name: koraki
+        label: How it works
+        type: object
+        list: true
+        fields:
+          - { name: naslov, label: Step, type: string }
+          - { name: besedilo, label: Description, type: string }
+      - { name: pogoji, label: Terms, type: text }
+      - { name: poziv, label: Bottom call to action, type: string }
+
+  - name: partnerji_en
+    label: "EN · Partners"
+    type: file
+    path: content/en/partnerji.json
+    fields:
+      - { name: naslov, label: Page title, type: string }
+      - { name: besedilo, label: Text (separate paragraphs with an empty line), type: text }
+      - { name: poziv, label: Call to action next to the button, type: text }
+      - { name: prazno, label: Text when there are no partners yet, type: string }
+
+  - name: galerija_en
+    label: "EN · Gallery"
+    type: file
+    path: content/en/galerija.json
+    fields:
+      - { name: naslov, label: Page title, type: string }
+      - { name: avtorji, label: Photo credits, type: string }
+
+  - name: kontakt_en
+    label: "EN · Contact"
+    type: file
+    path: content/en/kontakt.json
+    fields:
+      - { name: naslov, label: Page title, type: string }

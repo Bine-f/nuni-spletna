@@ -13,6 +13,16 @@ Statična spletna stran s sedmimi podstranmi. Vsebina (besedila, rezultati, slik
 | `.pages.yml` | Nastavitve urejevalnika Pages CMS. |
 | `dist/` | Zgrajena stran. To se objavi. Ne urejaj je ročno, ker jo `build.py` vsakič prepiše. |
 
+## Angleška verzija
+
+Stran je v dveh jezikih: slovenska na `matevznunar.si`, angleška na `matevznunar.si/en/`. Med njima se preklaplja z zastavicama desno zgoraj.
+
+- Angleška besedila so v `content/en/*.json` (v Pages CMS pod oznako **EN ·**).
+- Fotografije, rezultati, partnerji in kontakti so skupni: uredi jih samo v slovenski verziji.
+- Datumi (17. 10. 2026 → 17 Oct 2026) in imena državnih prvenstev se v angleški verziji prevedejo samodejno (`RACE_EN` v `build.py`).
+- Fiksni napisi (meni, gumbi, naslovi stolpcev) so v slovarju `EN` v `build.py`.
+- Ko v slovenski verziji dodaš poglavje v Moji zgodbi ali nov paket, ga dodaj tudi v angleški, sicer se tam ne bo pokazal.
+
 ## Lokalni preizkus
 
 **Samo ogled:** odpri `dist\index.html` z dvoklikom. Stran se odpre v brskalniku in povezave med podstranmi delujejo.

@@ -1,0 +1,121 @@
+{
+  "naslov": "Train with me!",
+  "podnaslov": "My approach is built on education and experience",
+  "besedilo": "I pass on what I know from professional triathlon and my master's in exercise physiology to athletes who want to improve deliberately and for the long term.\n\nGood training is not necessarily the hardest training, but the session done at the right time and with a clear purpose.",
+  "stebri": [
+    {
+      "naslov": "Individual",
+      "besedilo": "I tailor the plan to your background, abilities, goals and lifestyle."
+    },
+    {
+      "naslov": "Progressive",
+      "besedilo": "A deliberate balance of load, progression and recovery."
+    },
+    {
+      "naslov": "Monitored",
+      "besedilo": "Regular review of your training and clear guidance throughout."
+    }
+  ],
+  "dokazi": [
+    {
+      "vrednost": "MSc",
+      "opis": "Sports Physiology, Sweden"
+    },
+    {
+      "vrednost": "Win",
+      "opis": "Challenge Peguera-Mallorca 2026, pro field"
+    },
+    {
+      "vrednost": "2024",
+      "opis": "Slovenian Triathlete of the Year"
+    }
+  ],
+  "paketi_naslov": "Choose your level of support",
+  "paketi_besedilo": "Every package includes a personal plan in TrainingPeaks, which syncs workouts to your watch or bike computer.",
+  "paketi": [
+    {
+      "ime": "Basic",
+      "cena": "€130",
+      "za_koga": "For experienced, self-directed athletes who just need a clear structure.",
+      "priporoceno": false,
+      "vkljuceno": [
+        "Personal plan, week by week",
+        "Weekly review in TrainingPeaks",
+        "Plan adjustments once a month",
+        "Field test at the start and training zones"
+      ]
+    },
+    {
+      "ime": "Premium",
+      "cena": "€180",
+      "za_koga": "For most athletes with a specific goal who want regular feedback.",
+      "priporoceno": true,
+      "vkljuceno": [
+        "Everything in Basic",
+        "TrainingPeaks Premium included",
+        "TrainingPeaks and WhatsApp, reply within one working day",
+        "Weekly adjustments around work, illness or travel",
+        "Feedback on key sessions",
+        "Field tests every 8–12 weeks",
+        "Pacing and fuelling strategy for your A race",
+        "Monthly call (Zoom or in person)"
+      ]
+    },
+    {
+      "ime": "Elite",
+      "cena": "€260",
+      "za_koga": "For ambitious athletes who want the most personal coaching. Maximum 3 spots.",
+      "priporoceno": false,
+      "vkljuceno": [
+        "Everything in Premium",
+        "WhatsApp, same-day reply",
+        "Plan adapts daily to how you feel and your schedule",
+        "Feedback on every session",
+        "Short weekly call",
+        "Lactate testing every 3 months",
+        "Pacing and fuelling strategy for every race"
+      ]
+    }
+  ],
+  "popusti": "Founding athletes 2027: the first 5 athletes who start by 31 January 2027 get 15% off for their first 3 months. Pay 3 months in advance and get 10% off.",
+  "plani_naslov": "Training plans",
+  "plani_besedilo": "A professionally built plan at a lower price, for athletes who train on their own. You choose the duration and the sport: triathlon, running, cycling or strength and conditioning. You get it in TrainingPeaks or as a PDF, with instructions for setting your own zones. The plan is not adjusted while you follow it.",
+  "plani": [
+    {
+      "trajanje": "8 weeks",
+      "cena": "€49"
+    },
+    {
+      "trajanje": "12 weeks",
+      "cena": "€79"
+    },
+    {
+      "trajanje": "16 weeks",
+      "cena": "€99"
+    }
+  ],
+  "koraki": [
+    {
+      "naslov": "Free consultation",
+      "besedilo": "20 minutes: goals, experience, available time and choosing a package."
+    },
+    {
+      "naslov": "Questionnaire",
+      "besedilo": "Training history, injuries, health, equipment and race calendar."
+    },
+    {
+      "naslov": "Initial test",
+      "besedilo": "Setting your zones for swim, bike and run."
+    },
+    {
+      "naslov": "First plan",
+      "besedilo": "In TrainingPeaks within 5 days of payment."
+    },
+    {
+      "naslov": "Coaching",
+      "besedilo": "According to your chosen package."
+    }
+  ],
+  "pogoji": "Payment is made in advance at the start of each month. Cancellation applies to the following month if you let me know by the 20th. You can switch packages at the start of a new month.\n\nA free TrainingPeaks account is enough for the Basic package. I recommend a sports medical check-up before you start. Coaching does not replace medical care.",
+  "poziv": "Not sure which package is right for you?"
+}

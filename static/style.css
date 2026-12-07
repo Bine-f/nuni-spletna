@@ -231,3 +231,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .next.plans b{font-size:2rem}
 .next.plans em{font:900 2.4rem/1 var(--display);font-style:normal;color:var(--accent)}
 .hero::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(16,19,21,.55) 0%,rgba(16,19,21,.25) 45%,rgba(16,19,21,0) 70%)}.hero::after{z-index:0}
+/* language switch with flags */
+.lang{display:inline-flex;align-items:center;gap:4px;padding:3px}
+.lang a{display:inline-flex;align-items:center;gap:6px;padding:4px 6px;border-radius:3px;text-decoration:none;color:var(--muted);opacity:.65}
+.lang a:hover{opacity:1;color:var(--fg)}
+.lang a[aria-current]{opacity:1;color:var(--fg);background:var(--surface)}
+.lang svg{display:block;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
+@media (max-width:900px){.burger .lang{display:inline-flex}}
