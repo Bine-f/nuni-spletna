@@ -243,3 +243,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .hero .role{display:inline-block;background:#fff;color:var(--accent);padding:6px 9px;border-radius:3px;text-shadow:none}
 .hero .motto em{background:#fff;color:var(--accent);padding:2px 8px;border-radius:3px;line-height:1.5;-webkit-box-decoration-break:clone;box-decoration-break:clone;text-shadow:none}
 .page-hero .eyebrow{display:inline-block;background:#fff;color:var(--accent);padding:6px 9px;border-radius:3px;text-shadow:none}
+/* slightly bolder red labels */
+.eyebrow,.hero .role,.chapter .yr{font-weight:700}
+.pillars li b,.hero .motto em{font-weight:900}
+.creds b{font-size:clamp(1.9rem,3.4vw,2.6rem);line-height:1}

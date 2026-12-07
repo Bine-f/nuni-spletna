@@ -20,8 +20,8 @@
   "slika_ob_besedilu": "img/coach.webp",
   "dokazi": [
     {
-      "vrednost": "MSc",
-      "opis": "Sports Physiology, Švedska"
+      "vrednost": "Magister športne znanosti",
+      "opis": "Fiziologija športa, Švedska"
     },
     {
       "vrednost": "Zmaga",
@@ -37,7 +37,7 @@
   "paketi": [
     {
       "ime": "Osnovni",
-      "cena": "130 €",
+      "cena": "120 €",
       "za_koga": "Za izkušene, samostojne športnike, ki jim je dovolj jasna struktura.",
       "priporoceno": false,
       "vkljuceno": [
@@ -49,7 +49,7 @@
     },
     {
       "ime": "Premium",
-      "cena": "180 €",
+      "cena": "170 €",
       "za_koga": "Za večino športnikov s konkretnim ciljem, ki želijo redne povratne informacije.",
       "priporoceno": true,
       "vkljuceno": [
@@ -58,14 +58,14 @@
         "TrainingPeaks in WhatsApp, odgovor v enem delovnem dnevu",
         "Tedenske prilagoditve ob službi, bolezni ali potovanju",
         "Komentar na ključne treninge",
-        "Terenski testi vsakih 8–12 tednov",
+        "Terenski testi večkrat, po potrebi",
         "Strategija tempa in prehrane za glavno tekmo",
         "Mesečni sestanek (Zoom ali v živo)"
       ]
     },
     {
       "ime": "Elite",
-      "cena": "260 €",
+      "cena": "250 €",
       "za_koga": "Za ambiciozne športnike, ki želijo najbolj osebno vodenje. Največ 3 mesta.",
       "priporoceno": false,
       "vkljuceno": [

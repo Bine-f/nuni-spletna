@@ -18,7 +18,7 @@
   ],
   "dokazi": [
     {
-      "vrednost": "MSc",
+      "vrednost": "Master of Sport Science",
       "opis": "Sports Physiology, Sweden"
     },
     {
@@ -35,7 +35,7 @@
   "paketi": [
     {
       "ime": "Basic",
-      "cena": "€130",
+      "cena": "€120",
       "za_koga": "For experienced, self-directed athletes who just need a clear structure.",
       "priporoceno": false,
       "vkljuceno": [
@@ -47,7 +47,7 @@
     },
     {
       "ime": "Premium",
-      "cena": "€180",
+      "cena": "€170",
       "za_koga": "For most athletes with a specific goal who want regular feedback.",
       "priporoceno": true,
       "vkljuceno": [
@@ -56,14 +56,14 @@
         "TrainingPeaks and WhatsApp, reply within one working day",
         "Weekly adjustments around work, illness or travel",
         "Feedback on key sessions",
-        "Field tests every 8–12 weeks",
+        "Field tests repeated as needed",
         "Pacing and fuelling strategy for your A race",
         "Monthly call (Zoom or in person)"
       ]
     },
     {
       "ime": "Elite",
-      "cena": "€260",
+      "cena": "€250",
       "za_koga": "For ambitious athletes who want the most personal coaching. Maximum 3 spots.",
       "priporoceno": false,
       "vkljuceno": [
