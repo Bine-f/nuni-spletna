@@ -30,6 +30,11 @@ def merge(base, extra):
     for k, v in extra.items():
         if isinstance(v, dict) and isinstance(base.get(k), dict):
             merge(base[k], v)
+        elif (isinstance(v, list) and isinstance(base.get(k), list) and len(v) == len(base[k])
+              and all(isinstance(x, dict) for x in v + base[k])):
+            # Seznam enakih dolžin (npr. poglavja): angleška besedila, slovenske slike in številke.
+            for b, x in zip(base[k], v):
+                merge(b, x)
         elif v not in ('', None, []):
             base[k] = v
     return base
@@ -74,7 +79,7 @@ EN = {
     'Partnerji': 'Partners', 'Galerija': 'Gallery', 'Kontakt': 'Contact', 'Meni': 'Menu',
     'Za partnerje': 'For partners', 'Profesionalni triatlonec in trener': 'Professional triathlete and coach',
     'Matevž Nunar, profesionalni triatlonec in trener.': 'Matevž Nunar, professional triathlete and coach.',
-    'Treniraj z mano': 'Train with me', 'Zadnji rezultat': 'Latest result',
+    'Treniraj z mano': 'Train with me', 'Zadnji rezultat': 'Latest result', 'Vsi rezultati': 'All results',
     'Plavanje': 'Swim', 'Kolo': 'Bike', 'Tek': 'Run', 'plavanje': 'swim', 'kolo': 'bike', 'tek': 'run',
     'moj čas': 'my time', 'O meni': 'About me', 'Za sponzorje in partnerje': 'For sponsors and partners',
     'Srednja triatlonska razdalja': 'Middle triathlon distance', 'Foto': 'Photo',
@@ -94,7 +99,38 @@ EN = {
     'Pošiljam ...': 'Sending…',
     'Hvala! Sporočilo je poslano, odgovorim v kratkem.': 'Thank you. Your message has been sent and I will reply soon.',
     'Sporočila ni bilo mogoče poslati. Piši mi na': 'The message could not be sent. Email me at',
+    'Zakaj z mano': 'Why train with me', 'Kaj partner dobi': 'What a partner gets', 'Fotografija': 'Photo',
 }
+
+SITE = 'https://matevznunar.si'
+# Opisi strani za Google (prikažejo se pod povezavo v zadetkih).
+DESC = {
+    'sl': {
+        'index.html': 'Matevž Nunar, profesionalni triatlonec in trener. Magister športne znanosti in zmagovalec Challenge Peguera-Mallorca 2026. Individualni načrti treninga za triatlon.',
+        'zgodba.html': 'Pot Matevža Nunarja od 15 let nogometa do prve profesionalne zmage v triatlonu: poškodbe, vrnitev in zmaga na Challenge Peguera-Mallorca 2026.',
+        'rezultati.html': 'Rezultati Matevža Nunarja: profesionalne tekme na srednji razdalji, državni naslovi v triatlonu in tekme sezone 2027.',
+        'trenerstvo.html': 'Trenerstvo za triatlon z magistrom športne znanosti in profesionalnim triatloncem. Paketi osebnega vodenja, plani brez vodenja in brezplačen 20-minutni posvet.',
+        'partnerji.html': 'Sponzorstvo in partnerstva s profesionalnim triatloncem Matevžem Nunarjem: mednarodne tekme Ironman 70.3 in T100, vsebine in skupne aktivnosti.',
+        'galerija.html': 'Fotografije Matevža Nunarja s tekem in treningov.',
+        'kontakt.html': 'Kontakt za trenerstvo, sponzorstvo in medije: Matevž Nunar, profesionalni triatlonec in trener.',
+    },
+    'en': {
+        'index.html': 'Matevž Nunar, professional triathlete and coach. Master of sport science and winner of Challenge Peguera-Mallorca 2026. Individual triathlon training plans.',
+        'zgodba.html': 'Matevž Nunar’s path from 15 years of football to his first professional triathlon win: injuries, a comeback and victory at Challenge Peguera-Mallorca 2026.',
+        'rezultati.html': 'Matevž Nunar’s results: professional middle-distance races, national triathlon titles and the races of the 2027 season.',
+        'trenerstvo.html': 'Triathlon coaching with a sport scientist and professional triathlete. Personal coaching packages, self-guided plans and a free 20-minute consultation.',
+        'partnerji.html': 'Sponsorship and partnerships with professional triathlete Matevž Nunar: international Ironman 70.3 and T100 races, content and joint activities.',
+        'galerija.html': 'Photos of Matevž Nunar from races and training.',
+        'kontakt.html': 'Contact for coaching, sponsorship and media: Matevž Nunar, professional triathlete and coach.',
+    },
+}
+
+
+def url(f, lang):
+    """Javni naslov strani (Cloudflare streže strani brez končnice .html)."""
+    path = '' if f == 'index.html' else f[:-5]
+    return f'{SITE}/{"en/" if lang == "en" else ""}{path}'
+
 
 
 def t(s):
@@ -168,6 +204,8 @@ def footer():
     items = [f'<a href="kontakt.html">{e(K["email"])}</a>']
     if K.get('instagram'):
         items.append(f'<a href="{e(K["instagram"])}" target="_blank" rel="noopener">Instagram</a>')
+    if K.get('tiktok'):
+        items.append(f'<a href="{e(K["tiktok"])}" target="_blank" rel="noopener">TikTok</a>')
     if K.get('strava'):
         items.append(f'<a href="{e(K["strava"])}" target="_blank" rel="noopener">Strava</a>')
     items.append(f'<a href="partnerji.html">{t("Za partnerje")}</a>')
@@ -186,7 +224,7 @@ HERO_POS = {'img/ph-partner.webp': '50% 6%', 'img/ph-galerija.webp': '25% 58%', 
 def page_hero(eyebrow, title, image, pos=None):
     pos = pos or HERO_POS.get(image, '50% 50%')
     return f'''<section class="page-hero">
-  <img src="{img(image)}" alt="" style="object-position:{pos}">
+  <img src="{img(image)}" alt="Matevž Nunar · {e(title)}" style="object-position:{pos}">
   <div class="wrap"><p class="eyebrow">{e(eyebrow)}</p><h1>{e(title)}</h1></div>
 </section>'''
 
@@ -194,8 +232,17 @@ def page_hero(eyebrow, title, image, pos=None):
 # ---------------- strani ----------------
 def page_home():
     d = load('domov'); z = d['zadnji_rezultat']
+    dokazi = load('trenerstvo').get('dokazi') or []
+    creds = ''.join(f'<div><b>{e(x["vrednost"])}</b><span>{e(x["opis"])}</span></div>' for x in dokazi)
+    creds = f'''
+<section class="home-creds" aria-label="{t('Zakaj z mano')}"><div class="wrap"><div class="creds">{creds}</div></div></section>''' if creds else ''
+    posvet = f'''
+<section class="coach-cta"><div class="wrap">
+  <div><p class="eyebrow">{t('Trenerstvo')}</p><h2>{e(d['posvet_naslov'])}</h2><p class="lead">{e(d.get('posvet_besedilo'))}</p></div>
+  <div class="cta"><a class="btn primary" href="kontakt.html">{t('Rezerviraj brezplačen posvet')}</a><a class="btn" href="trenerstvo.html#paketi">{t('Poglej pakete')}</a></div>
+</div></section>''' if d.get('posvet_naslov') else ''
     teasers = ''.join(
-        f'<a class="teaser" href="{href}"><img src="{img(d[key]["slika"])}" alt="" loading="lazy"><h3>{label}</h3><p>{e(d[key]["besedilo"])}</p></a>'
+        f'<a class="teaser" href="{href}"><img src="{img(d[key]["slika"])}" alt="{label}" loading="lazy"><h3>{label}</h3><p>{e(d[key]["besedilo"])}</p></a>'
         for href, key, label in [('zgodba.html', 'kartica_zgodba', t('Moja zgodba')),
                                  ('rezultati.html', 'kartica_rezultati', t('Rezultati')),
                                  ('trenerstvo.html', 'kartica_trenerstvo', t('Trenerstvo'))])
@@ -212,14 +259,15 @@ def page_home():
 <section class="latest" aria-label="{t('Zadnji rezultat')}">
   <div class="wrap">
     <div class="place">{e(z['mesto'])}<small>.</small></div>
-    <div>
+    <div class="lt-main">
       <p class="eyebrow">{t('Zadnji rezultat')} · {e(z['datum'])}</p>
       <h3>{e(z['naslov'])}</h3>
       <p class="meta">{e(z['opis'])}</p>
-      <div class="splits"><span>{t('Plavanje')} <b>{e(z['plavanje'])}</b></span><span>{t('Kolo')} <b>{e(z['kolo'])}</b></span><span>{t('Tek')} <b>{e(z['tek'])}</b></span></div>
     </div>
+    <dl class="splits"><div><dt>{t('Plavanje')}</dt><dd>{e(z['plavanje'])}</dd></div><div><dt>{t('Kolo')}</dt><dd>{e(z['kolo'])}</dd></div><div><dt>{t('Tek')}</dt><dd>{e(z['tek'])}</dd></div></dl>
+    <a class="lt-link" href="rezultati.html">{t('Vsi rezultati')} →</a>
   </div>
-</section>
+</section>{creds}
 <section>
   <div class="wrap">
     <p class="eyebrow">{t('O meni')}</p>
@@ -227,7 +275,7 @@ def page_home():
     <p class="lead" style="margin-top:22px">{e(d['uvod'])}</p>
     <div class="teasers">{teasers}</div>
   </div>
-</section>
+</section>{posvet}
 <section class="band">
   <div class="wrap">
     <h2>{e(d['pasica'])}</h2>
@@ -245,6 +293,10 @@ def page_story():
             extra = f'''<div class="distance" aria-label="{t('Srednja triatlonska razdalja')}">
             <div><b>{e(r['plavanje'])}</b><span>{t('plavanje')}</span></div><div><b>{e(r['kolo'])}</b><span>{t('kolo')}</span></div>
             <div><b>{e(r['tek'])}</b><span>{t('tek')}</span></div><div><b>{e(r['cas'])}</b><span>{t('moj čas')}</span></div></div>'''
+        if p.get('slika'):
+            opis = p.get('slika_opis') or ''
+            extra += (f'<figure class="ch-photo"><img src="{img(p["slika"])}" alt="{e(opis or p["naslov"])}" loading="lazy">'
+                      + (f'<figcaption>{e(opis)}</figcaption>' if opis else '') + '</figure>')
         ch.append(f'''<article class="chapter"><span class="yr">{e(p['oznaka'])}</span><h3>{e(p['naslov'])}</h3>
           <div class="prose">{paras(p['besedilo'])}</div>{extra}</article>''')
     cap = f'<figcaption>{t("Foto")}: {e(d["portret_avtor"])}</figcaption>' if d.get('portret_avtor') else ''
@@ -259,11 +311,11 @@ def page_results():
     d = load('rezultati')
     pro = ''.join(
         f'<tr{" class=" + chr(34) + "win" + chr(34) if str(x["mesto"]).strip() == "1" else ""}><td class="pos">{e(x["mesto"])}.</td><td class="num">{e(date_en(x["datum"]))}</td>'
-        f'<td>{e(x["tekma"])}</td><td class="t">{e(x["cas"])}</td><td class="t"><small>{e(x["plavanje"])} / {e(x["kolo"])} / {e(x["tek"])}</small></td></tr>'
+        f'<td class="race">{e(x["tekma"])}</td><td class="t" data-l="{t("Čas")}">{e(x["cas"])}</td><td class="t sp" data-l="{t("Plavanje / kolo / tek")}"><small>{e(x["plavanje"])} / {e(x["kolo"])} / {e(x["tek"])}</small></td></tr>'
         for x in d['profesionalne'])
     dp = ''.join(
         f'<tr{" class=" + chr(34) + "win" + chr(34) if str(x["mesto"]).strip() == "1" else ""}><td class="pos">{e(x["mesto"])}.</td><td class="num">{e(date_en(x["datum"]))}</td>'
-        f'<td>{e(race_en(x["tekma"]))}{" · " + e(race_en(x["opomba"])) if x.get("opomba") else ""}</td><td class="t">{e(x["cas"])}</td></tr>'
+        f'<td class="race">{e(race_en(x["tekma"]))}{" · " + e(race_en(x["opomba"])) if x.get("opomba") else ""}</td><td class="t" data-l="{t("Čas")}">{e(x["cas"])}</td></tr>'
         for x in d['drzavna'])
     nxt = ''.join(
         f'<div><span>{e(x["serija"])}{" · " + e(date_en(x["datum"])) if x.get("datum") else ""}</span><b>{e(x["tekma"])}</b></div>'
@@ -271,11 +323,11 @@ def page_results():
     note = f'<p class="note">{e(d["opomba"])}</p>' if d.get('opomba') else ''
     return page_hero(t('Rezultati'), d['naslov'], d['slika']) + f'''
 <section><div class="wrap">
-  <div class="tbl-wrap"><table>
+  <div class="tbl-wrap"><table class="res">
     <thead><tr><th>{t('Mesto')}</th><th>{t('Datum')}</th><th>{t('Tekma')}</th><th>{t('Čas')}</th><th>{t('Plavanje / kolo / tek')}</th></tr></thead>
     <tbody>{pro}</tbody></table></div>
   <h3 class="subhead">{e(d['drzavna_naslov'])}</h3>
-  <div class="tbl-wrap"><table>
+  <div class="tbl-wrap"><table class="res">
     <thead><tr><th>{t('Mesto')}</th><th>{t('Datum')}</th><th>{t('Tekma')}</th><th>{t('Čas')}</th></tr></thead>
     <tbody>{dp}</tbody></table></div>
   <h3 class="subhead">{e(d['sezona_naslov'])}</h3>
@@ -294,7 +346,7 @@ def page_coach():
     <ul class="pillars">{pillars}</ul>
     <div class="cta"><a class="btn primary" href="#paketi">{t('Poglej pakete')}</a><a class="btn" href="kontakt.html">{t('Brezplačen posvet')}</a></div>
   </div>
-  <img src="{img(d['slika_ob_besedilu'])}" alt="" loading="lazy">
+  <img src="{img(d['slika_ob_besedilu'])}" alt="Matevž Nunar · {t('Trenerstvo')}" loading="lazy">
 </div></section>''' + coach_offer(d)
 
 
@@ -349,7 +401,8 @@ def page_partners():
     if d.get('partnerji'):
         logos = ''.join(
             (f'<a href="{e(p["povezava"])}" target="_blank" rel="noopener">' if p.get('povezava') else '<span>')
-            + f'<img src="{img(p["logo"])}" alt="{e(p["ime"])}" loading="lazy">'
+            + (f'<img src="{img(p["logo"])}" alt="{e(p["ime"])}" loading="lazy">' if p.get('logo')
+               else f'<b class="pname">{e(p["ime"])}{"<small>" + e(p["opis"]) + "</small>" if p.get("opis") else ""}</b>')
             + ('</a>' if p.get('povezava') else '</span>')
             for p in d['partnerji'])
         logos = f'<div class="logos">{logos}</div>'
@@ -364,7 +417,12 @@ def page_partners():
   </div>
   <h3 class="subhead">{t('Partnerji')}</h3>
   {logos}
-</div></section>'''
+</div></section>''' + (f'''
+<section class="results"><div class="wrap">
+  <p class="eyebrow">{t('Za sponzorje in partnerje')}</p><h2>{e(d.get('ponudba_naslov') or t('Kaj partner dobi'))}</h2>
+  <ul class="offer">{''.join(f'<li><b>{e(x["naslov"])}</b><span>{e(x["besedilo"])}</span></li>' for x in d['ponudba'])}</ul>
+  <div class="cta"><a class="btn primary" href="kontakt.html">{t('Pošlji povpraševanje')}</a></div>
+</div></section>''' if d.get('ponudba') else '')
 
 
 GAL_PATTERN = ['a', 'b', 'c', 'c', 'c', 'd', 'e']
@@ -390,6 +448,9 @@ def page_contact():
     if d.get('instagram'):
         handle = '@' + d['instagram'].rstrip('/').split('/')[-1].split('?')[0]
         items.append(('Instagram', f'<a href="{e(d["instagram"])}" target="_blank" rel="noopener">{e(handle)}</a>'))
+    if d.get('tiktok'):
+        handle = '@' + d['tiktok'].rstrip('/').split('/')[-1].split('?')[0].lstrip('@')
+        items.append(('TikTok', f'<a href="{e(d["tiktok"])}" target="_blank" rel="noopener">{e(handle)}</a>'))
     if d.get('strava'):
         items.append(('Strava', f'<a href="{e(d["strava"])}" target="_blank" rel="noopener">{t('Matevž Nunar na Stravi')}</a>'))
     lst = ''.join(f'<div><span>{k}</span>{v}</div>' for k, v in items)
@@ -445,15 +506,52 @@ HEAD_LINKS = lambda: f'''<link rel="preconnect" href="https://fonts.googleapis.c
 <link rel="stylesheet" href="{PREFIX}style.css">'''
 
 
+def person_ld():
+    """Opis osebe za Google (strukturirani podatki), samo na naslovnici."""
+    d = load('domov')
+    same = [K[k] for k in ('instagram', 'tiktok', 'strava') if K.get(k)]
+    data = {
+        '@context': 'https://schema.org', '@type': 'Person', 'name': d['ime'], 'url': url('index.html', LANG),
+        'image': f'{SITE}/img/portrait.webp', 'jobTitle': t('Profesionalni triatlonec in trener'),
+        'description': DESC[LANG]['index.html'], 'email': 'mailto:' + K['email'], 'sameAs': same,
+        'knowsAbout': ['Triathlon', 'Exercise physiology', 'Endurance training'],
+        'hasCredential': {'@type': 'EducationalOccupationalCredential', 'credentialCategory': 'degree',
+                          'name': "Master's degree in sport science (sports physiology)"},
+        'award': ['Challenge Peguera-Mallorca 2026, 1st place (professional)', 'Slovenian triathlete of the year 2024'],
+    }
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace('</', '<\\/') + '</script>\n'
+
+
+def sitemap():
+    rows = []
+    for f, _ in PAGES:
+        for lang in ('sl', 'en'):
+            alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{url(f, l)}"/>' for l in ('sl', 'en'))
+            rows.append(f'<url><loc>{url(f, lang)}</loc>{alts}</url>')
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+            + '\n'.join(rows) + '\n</urlset>\n')
+
+
 def render(f):
     fn, title = BODIES[f]
-    title = f'{t(title)} · Matevž Nunar' if title else 'Matevž Nunar'
+    title = f'{t(title)} · Matevž Nunar' if title else f"Matevž Nunar · {t('Profesionalni triatlonec in trener')}"
     other = ('../' if LANG == 'en' else 'en/') + f
-    alt = (f'<link rel="alternate" hreflang="sl" href="{"../" if LANG == "en" else ""}{f}">\n'
-           f'<link rel="alternate" hreflang="en" href="{"" if LANG == "en" else "en/"}{f}">\n')
+    desc = DESC[LANG].get(f) or t('Matevž Nunar, profesionalni triatlonec in trener.')
+    alt = (f'<link rel="canonical" href="{url(f, LANG)}">\n'
+           f'<link rel="alternate" hreflang="sl" href="{url(f, "sl")}">\n'
+           f'<link rel="alternate" hreflang="en" href="{url(f, "en")}">\n'
+           f'<link rel="alternate" hreflang="x-default" href="{url(f, "sl")}">\n')
+    og = (f'<meta property="og:type" content="{"profile" if f == "index.html" else "website"}">\n'
+          f'<meta property="og:site_name" content="Matevž Nunar">\n'
+          f'<meta property="og:title" content="{e(title)}">\n<meta property="og:description" content="{e(desc)}">\n'
+          f'<meta property="og:url" content="{url(f, LANG)}">\n<meta property="og:image" content="{SITE}/img/og.jpg">\n'
+          f'<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+          f'<meta property="og:locale" content="{"en_GB" if LANG == "en" else "sl_SI"}">\n'
+          f'<meta name="twitter:card" content="summary_large_image">\n')
     head = (f'<title>{e(title)}</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n'
-            f'<meta name="description" content="{e(t("Matevž Nunar, profesionalni triatlonec in trener."))}">\n'
-            f'{alt}<link rel="icon" href="{PREFIX}img/logo-black.png">\n{HEAD_LINKS()}\n')
+            f'<meta name="description" content="{e(desc)}">\n'
+            f'{alt}{og}{person_ld() if f == "index.html" else ""}<link rel="icon" href="{PREFIX}img/logo-black.png">\n{HEAD_LINKS()}\n')
     main = f'{nav(f)}\n<main>\n{fn()}\n</main>\n{footer()}\n'
     if ARTIFACT and f == 'index.html':
         return head + main
@@ -474,6 +572,10 @@ def main():
         for f, _ in PAGES:
             with open(os.path.join(folder, f), 'w', encoding='utf-8') as fh:
                 fh.write(render(f))
+    with open(os.path.join(out, 'sitemap.xml'), 'w', encoding='utf-8') as fh:
+        fh.write(sitemap())
+    with open(os.path.join(out, 'robots.txt'), 'w', encoding='utf-8') as fh:
+        fh.write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
     print('Stran zgrajena v', os.path.relpath(out, ROOT), 'in', os.path.relpath(os.path.join(out, 'en'), ROOT))
 
 

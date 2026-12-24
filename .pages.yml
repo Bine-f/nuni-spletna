@@ -47,6 +47,8 @@ content:
           - { name: slika, label: Slika, type: image }
           - { name: besedilo, label: Besedilo, type: text }
       - { name: pasica, label: Naslov pasice za partnerje, type: string }
+      - { name: posvet_naslov, label: Poziv k posvetu (naslov), type: string }
+      - { name: posvet_besedilo, label: Poziv k posvetu (besedilo), type: text }
 
   - name: zgodba
     label: Moja zgodba
@@ -65,6 +67,8 @@ content:
           - { name: oznaka, label: Oznaka (npr. leta), type: string }
           - { name: naslov, label: Naslov poglavja, type: string }
           - { name: besedilo, label: Besedilo (odstavke loči s prazno vrstico), type: text }
+          - { name: slika, label: Fotografija pod poglavjem (neobvezno), type: image }
+          - { name: slika_opis, label: Opis fotografije, type: string }
       - name: razdalja
         label: Okvirček z razdaljo (pod zadnjim poglavjem)
         type: object
@@ -186,9 +190,18 @@ content:
         list: true
         fields:
           - { name: ime, label: Ime podjetja, type: string }
-          - { name: logo, label: Logotip, type: image }
+          - { name: opis, label: Znamka ali opomba pod imenom (neobvezno), type: string }
+          - { name: logo, label: Logotip (ko ga ni, se prikaže ime), type: image }
           - { name: povezava, label: Spletna stran podjetja, type: string }
       - { name: prazno, label: Besedilo, ko še ni partnerjev, type: string }
+      - { name: ponudba_naslov, label: Naslov razdelka Kaj partner dobi, type: string }
+      - name: ponudba
+        label: Kaj partner dobi
+        type: object
+        list: true
+        fields:
+          - { name: naslov, label: Naslov, type: string }
+          - { name: besedilo, label: Besedilo, type: text }
 
   - name: galerija
     label: Galerija
@@ -216,6 +229,7 @@ content:
       - { name: email, label: E-pošta, type: string }
       - { name: telefon, label: Telefon, type: string }
       - { name: instagram, label: Instagram (povezava), type: string }
+      - { name: tiktok, label: TikTok (povezava), type: string }
       - { name: strava, label: Strava (povezava), type: string }
       - { name: web3forms_kljuc, label: Web3Forms ključ za obrazec, type: string }
 
@@ -243,6 +257,8 @@ content:
       - { name: kartica_rezultati, label: Card Results, type: object, fields: [{ name: besedilo, label: Text, type: text }] }
       - { name: kartica_trenerstvo, label: Card Coaching, type: object, fields: [{ name: besedilo, label: Text, type: text }] }
       - { name: pasica, label: Partner banner title, type: string }
+      - { name: posvet_naslov, label: Consultation call to action (title), type: string }
+      - { name: posvet_besedilo, label: Consultation call to action (text), type: text }
 
   - name: zgodba_en
     label: "EN · My story"
@@ -258,6 +274,7 @@ content:
           - { name: oznaka, label: Label (e.g. years), type: string }
           - { name: naslov, label: Chapter title, type: string }
           - { name: besedilo, label: Text (separate paragraphs with an empty line), type: text }
+          - { name: slika_opis, label: Photo description (the photo itself is set in Slovenian), type: string }
       - name: razdalja
         label: Distance box
         type: object
@@ -340,6 +357,14 @@ content:
       - { name: besedilo, label: Text (separate paragraphs with an empty line), type: text }
       - { name: poziv, label: Call to action next to the button, type: text }
       - { name: prazno, label: Text when there are no partners yet, type: string }
+      - { name: ponudba_naslov, label: What a partner gets (title), type: string }
+      - name: ponudba
+        label: What a partner gets
+        type: object
+        list: true
+        fields:
+          - { name: naslov, label: Title, type: string }
+          - { name: besedilo, label: Text, type: text }
 
   - name: galerija_en
     label: "EN · Gallery"
