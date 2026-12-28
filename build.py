@@ -99,7 +99,7 @@ EN = {
     'Pošiljam ...': 'Sending…',
     'Hvala! Sporočilo je poslano, odgovorim v kratkem.': 'Thank you. Your message has been sent and I will reply soon.',
     'Sporočila ni bilo mogoče poslati. Piši mi na': 'The message could not be sent. Email me at',
-    'Zakaj z mano': 'Why train with me', 'Kaj partner dobi': 'What a partner gets', 'Fotografija': 'Photo',
+    'Zakaj z mano': 'Why train with me', 'Svetla ali temna tema': 'Light or dark theme', 'Kaj partner dobi': 'What a partner gets', 'Fotografija': 'Photo',
 }
 
 SITE = 'https://matevznunar.si'
@@ -189,8 +189,21 @@ def lang_switch(cur):
             f'</span>')
 
 
+THEME_BTN = lambda: (f'<button class="theme" type="button" aria-label="{t("Svetla ali temna tema")}" title="{t("Svetla ali temna tema")}">'
+    '<svg class="i-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/>'
+    '<g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></svg>'
+    '<svg class="i-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>'
+    '</button>')
+
+# Pred izrisom strani nastavi shranjeno temo (brez utripa).
+THEME_HEAD = "<script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>\n"
+THEME_JS = ("<script>document.querySelectorAll('.theme').forEach(function(b){b.addEventListener('click',function(){"
+    "var d=document.documentElement,l=d.dataset.theme!=='light';if(l)d.dataset.theme='light';else delete d.dataset.theme;"
+    "try{localStorage.setItem('theme',l?'light':'dark')}catch(e){}})})</script>\n")
+
+
 def nav(cur):
-    lang = lang_switch(cur)
+    lang = lang_switch(cur) + THEME_BTN()
     return f'''<header class="nav">
   <div class="wrap">
     <a class="logo" href="index.html" aria-label="{t('Domov')}"><img src="{PREFIX}img/logo-white.png" alt="MN" width="67" height="28"></a>
@@ -551,13 +564,13 @@ def render(f):
           f'<meta name="twitter:card" content="summary_large_image">\n')
     head = (f'<title>{e(title)}</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n'
             f'<meta name="description" content="{e(desc)}">\n'
-            f'{alt}{og}{person_ld() if f == "index.html" else ""}<link rel="icon" href="{PREFIX}img/logo-black.png">\n{HEAD_LINKS()}\n')
+            f'{alt}{og}{person_ld() if f == "index.html" else ""}<link rel="icon" href="{PREFIX}img/logo-black.png">\n{THEME_HEAD}{HEAD_LINKS()}\n')
     main = f'{nav(f)}\n<main>\n{fn()}\n</main>\n{footer()}\n'
     if ARTIFACT and f == 'index.html':
         return head + main
     return (f'<!doctype html>\n<html lang="{LANG}">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
-            + head + '</head>\n<body>\n' + main + '</body>\n</html>\n')
+            + head + '</head>\n<body>\n' + main + THEME_JS + '</body>\n</html>\n')
 
 
 def main():

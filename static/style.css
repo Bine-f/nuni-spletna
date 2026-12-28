@@ -312,3 +312,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .story-grid .ch-photo img{aspect-ratio:3/2;object-position:50% 18%}
 .logos{gap:10px;background:none;border:0;border-radius:0;overflow:visible}
 .logos>*{border:1px solid var(--line);border-radius:4px}
+
+/* ---- theme switch (dark is default, light is optional) ---- */
+.theme{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;margin-left:8px;padding:0;border:1px solid var(--line);border-radius:4px;background:none;color:var(--muted);cursor:pointer}
+.theme:hover{color:var(--fg)}
+.theme .i-moon{display:none}
+@media (max-width:900px){.burger .theme{display:inline-flex;vertical-align:middle}}
+html[data-theme=light]{color-scheme:light;--bg:#ffffff;--surface:#f3f4f2;--line:#dfe2df;--fg:#111314;--muted:#5b6164;--accent-text:#4f6b00}
+html[data-theme=light] .theme .i-sun{display:none}
+html[data-theme=light] .theme .i-moon{display:block}
+html[data-theme=light] .logo img{filter:invert(1)}
+html[data-theme=light] .prose,html[data-theme=light] .pillars li span,html[data-theme=light] .pkg li,html[data-theme=light] .steps span{color:#33393b}
+html[data-theme=light] .lang svg{box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+/* photos with text keep a dark base so the white titles stay readable */
+html[data-theme=light] .hero h1,html[data-theme=light] .hero .motto,html[data-theme=light] .page-hero h1{color:#fff}
+html[data-theme=light] .hero .btn:not(.primary),html[data-theme=light] .page-hero .btn:not(.primary){color:#fff;border-color:#fff}
+html[data-theme=light] .hero::before{background:linear-gradient(90deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.2) 45%,rgba(0,0,0,0) 70%)}
+html[data-theme=light] .hero::after{background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.35) 30%,rgba(0,0,0,.78) 70%,rgba(0,0,0,.88) 100%)}
+html[data-theme=light] .page-hero::after{background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.2) 40%,rgba(0,0,0,.75) 100%)}
