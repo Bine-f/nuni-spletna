@@ -443,8 +443,20 @@ GAL_PATTERN = ['a', 'b', 'c', 'c', 'c', 'd', 'e']
 
 def page_gallery():
     d = load('galerija')
+    n = len(d['slike'])
+    full = n - n % len(GAL_PATTERN)
+    # Zadnja vrsta naj bo vedno polna, ne glede na število fotografij.
+    tail = {0: [], 1: ['w'], 2: ['d', 'e'], 3: ['c', 'c', 'c'], 4: ['a', 'b', 'd', 'e'],
+            5: ['a', 'b', 'c', 'c', 'c'], 6: ['d', 'e', 'c', 'c', 'c', 'w']}[n % len(GAL_PATTERN)]
+    cls = [GAL_PATTERN[i % len(GAL_PATTERN)] for i in range(full)] + tail
+    # Na telefonu sta manjši sliki (c) v paru; liha zadnja v nizu gre čez celo širino.
+    run = 0
+    for i, c in enumerate(cls):
+        run = run + 1 if c == 'c' else 0
+        if c == 'c' and (i + 1 == len(cls) or cls[i + 1] != 'c') and run % 2:
+            cls[i] = 'c cl'
     imgs = '\n'.join(
-        f'<img class="{GAL_PATTERN[i % len(GAL_PATTERN)]}" src="{img(x["slika"])}" alt="{e(x.get("opis"))}" loading="lazy">'
+        f'<img class="{cls[i]}" src="{img(x["slika"])}" alt="{e(x.get("opis"))}" loading="lazy">'
         for i, x in enumerate(d['slike']))
     note = f'<p class="note">{e(d["avtorji"])}</p>' if d.get('avtorji') else ''
     return page_hero(t('Galerija'), d['naslov'], d['slika']) + f'''
