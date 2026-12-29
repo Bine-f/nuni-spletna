@@ -1,7 +1,7 @@
 {
   "naslov": "Train with me!",
   "podnaslov": "My approach is built on education and experience",
-  "besedilo": "I pass on what I know from professional triathlon and my master's in exercise physiology to athletes who want to improve deliberately and for the long term.\n\nGood training is not necessarily the hardest training, but the session done at the right time and with a clear purpose.",
+  "besedilo": "I coach triathlon, running and cycling. I pass on what I know from professional triathlon and my master's in exercise physiology to athletes who want to improve deliberately and for the long term. I coach online, through TrainingPeaks, wherever you train.\n\nGood training is not necessarily the hardest training, but the session done at the right time and with a clear purpose.",
   "stebri": [
     {
       "naslov": "Individual",
@@ -117,5 +117,29 @@
     }
   ],
   "pogoji": "Payment is made in advance at the start of each month. Cancellation applies to the following month if you let me know by the 20th. You can switch packages at the start of a new month.\n\nA free TrainingPeaks account is enough for the Basic package. I recommend a sports medical check-up before you start. Coaching does not replace medical care.",
-  "poziv": "Not sure which package is right for you?"
+  "poziv": "Not sure which package is right for you?",
+  "nadnaslov": "Triathlon, running and cycling coach",
+  "vprasanja_naslov": "Frequently asked questions",
+  "vprasanja": [
+    {
+      "vprasanje": "Do you only coach triathletes?",
+      "odgovor": "No. Besides triathletes, I also coach runners and cyclists who are preparing for a race or want to improve. I also write training plans for general fitness."
+    },
+    {
+      "vprasanje": "How does online coaching work?",
+      "odgovor": "You get your plan in TrainingPeaks, which sends the sessions to your watch or bike computer. I follow your training as it happens, and we talk through TrainingPeaks and WhatsApp. You can train anywhere in Slovenia or abroad."
+    },
+    {
+      "vprasanje": "I'm a beginner. Is a coach for me?",
+      "odgovor": "Yes. I build the plan around your background, time and goal. For beginners, a careful, gradual build-up matters even more, because it lowers the risk of injury and burnout."
+    },
+    {
+      "vprasanje": "How much does a triathlon or running coach cost?",
+      "odgovor": "Personal coaching starts at €120 a month, and training plans without ongoing coaching start at €49. There is no contract; you cancel by the 20th of the month."
+    },
+    {
+      "vprasanje": "Which races can you prepare me for?",
+      "odgovor": "From your first sprint triathlon to the Olympic and middle distance (Ironman 70.3), as well as running races from 10 km to the marathon, and cycling marathons."
+    }
+  ]
 }

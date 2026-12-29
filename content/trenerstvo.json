@@ -2,7 +2,7 @@
   "naslov": "Treniraj z mano!",
   "slika": "img/ph-trener.webp",
   "podnaslov": "Moj pristop temelji na izobrazbi in izkušnjah",
-  "besedilo": "Svoje znanje iz profesionalnega triatlona in magistrskega študija fiziologije napora prenašam na športnike, ki želijo napredovati premišljeno in dolgoročno.\n\nKakovosten trening ni nujno najtežji trening, temveč tisti, ki je izveden ob pravem času in ima svoj namen.",
+  "besedilo": "Sem trener za triatlon, tek in kolesarjenje. Svoje znanje iz profesionalnega triatlona in magistrskega študija fiziologije napora prenašam na športnike, ki želijo napredovati premišljeno in dolgoročno. Vodim jih na daljavo, prek TrainingPeaks, ne glede na to, kje trenirajo.\n\nKakovosten trening ni nujno najtežji trening, temveč tisti, ki je izveden ob pravem času in ima svoj namen.",
   "stebri": [
     {
       "naslov": "Individualno",
@@ -119,5 +119,29 @@
     }
   ],
   "pogoji": "Plačilo je vnaprej, na začetku vsakega meseca. Odpoved velja za naslednji mesec, če jo sporočiš do 20. v mesecu. Med paketi lahko prestopiš z začetkom novega meseca.\n\nV Osnovnem paketu zadostuje brezplačni račun TrainingPeaks. Pred začetkom priporočam športnozdravniški pregled. Trenersko vodenje ne nadomešča zdravniške obravnave.",
-  "poziv": "Nisi prepričan, kateri paket je pravi?"
+  "poziv": "Nisi prepričan, kateri paket je pravi?",
+  "nadnaslov": "Trener za triatlon, tek in kolesarjenje",
+  "vprasanja_naslov": "Pogosta vprašanja",
+  "vprasanja": [
+    {
+      "vprasanje": "Ali vodiš samo triatlonce?",
+      "odgovor": "Ne. Poleg triatloncev vodim tudi tekače in kolesarje, ki se pripravljajo na tekmo ali želijo napredovati. Plane treningov pripravim tudi za kondicijsko pripravo."
+    },
+    {
+      "vprasanje": "Kako poteka vodenje na daljavo?",
+      "odgovor": "Plan dobiš v TrainingPeaks, od koder se treningi prenesejo na tvojo uro ali kolesarski računalnik. Treninge spremljam sproti, komunicirava prek TrainingPeaks in WhatsAppa. Treniraš lahko kjer koli v Sloveniji ali tujini."
+    },
+    {
+      "vprasanje": "Sem začetnik. Je trener zame?",
+      "odgovor": "Da. Načrt prilagodim tvojemu predznanju, času in cilju. Za začetnike je premišljeno postopno stopnjevanje še pomembnejše, saj zmanjša tveganje za poškodbe in izgorelost."
+    },
+    {
+      "vprasanje": "Koliko stane trener za triatlon ali tek?",
+      "odgovor": "Osebno vodenje stane od 120 € na mesec, plani treningov brez sprotnega vodenja pa od 49 €. Vezave ni, odpoved sporočiš do 20. v mesecu."
+    },
+    {
+      "vprasanje": "Za katere tekme me lahko pripraviš?",
+      "odgovor": "Od prvega sprint triatlona do olimpijske in srednje razdalje (Ironman 70.3), pa tudi za tekaške tekme od 10 km do maratona in za kolesarske maratone."
+    }
+  ]
 }

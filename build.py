@@ -75,6 +75,7 @@ def race_en(s):
 
 # Angleški prevodi fiksnih napisov. Besedila strani so v content/en/*.json.
 EN = {
+    'Trener za triatlon, tek in kolesarjenje': 'Triathlon, running and cycling coach',
     'Domov': 'Home', 'Moja zgodba': 'My story', 'Rezultati': 'Results', 'Trenerstvo': 'Coaching',
     'Partnerji': 'Partners', 'Galerija': 'Gallery', 'Kontakt': 'Contact', 'Meni': 'Menu',
     'Za partnerje': 'For partners', 'Profesionalni triatlonec in trener': 'Professional triathlete and coach',
@@ -104,12 +105,14 @@ EN = {
 
 SITE = 'https://matevznunar.si'
 # Opisi strani za Google (prikažejo se pod povezavo v zadetkih).
+TITLE_OVERRIDE = {'trenerstvo.html': 'Trener za triatlon, tek in kolesarjenje'}
+
 DESC = {
     'sl': {
         'index.html': 'Matevž Nunar, profesionalni triatlonec in trener. Magister športne znanosti in zmagovalec Challenge Peguera-Mallorca 2026. Individualni načrti treninga za triatlon.',
         'zgodba.html': 'Pot Matevža Nunarja od 15 let nogometa do prve profesionalne zmage v triatlonu: poškodbe, vrnitev in zmaga na Challenge Peguera-Mallorca 2026.',
         'rezultati.html': 'Rezultati Matevža Nunarja: profesionalne tekme na srednji razdalji, državni naslovi v triatlonu in tekme sezone 2027.',
-        'trenerstvo.html': 'Trenerstvo za triatlon z magistrom športne znanosti in profesionalnim triatloncem. Paketi osebnega vodenja, plani brez vodenja in brezplačen 20-minutni posvet.',
+        'trenerstvo.html': 'Online trener za triatlon, tek in kolesarjenje: magister športne znanosti in profesionalni triatlonec. Osebni načrti treninga, plani od 49 € in brezplačen 20-minutni posvet.',
         'partnerji.html': 'Sponzorstvo in partnerstva s profesionalnim triatloncem Matevžem Nunarjem: mednarodne tekme Ironman 70.3 in T100, vsebine in skupne aktivnosti.',
         'galerija.html': 'Fotografije Matevža Nunarja s tekem in treningov.',
         'kontakt.html': 'Kontakt za trenerstvo, sponzorstvo in medije: Matevž Nunar, profesionalni triatlonec in trener.',
@@ -118,7 +121,7 @@ DESC = {
         'index.html': 'Matevž Nunar, professional triathlete and coach. Master of sport science and winner of Challenge Peguera-Mallorca 2026. Individual triathlon training plans.',
         'zgodba.html': 'Matevž Nunar’s path from 15 years of football to his first professional triathlon win: injuries, a comeback and victory at Challenge Peguera-Mallorca 2026.',
         'rezultati.html': 'Matevž Nunar’s results: professional middle-distance races, national triathlon titles and the races of the 2027 season.',
-        'trenerstvo.html': 'Triathlon coaching with a sport scientist and professional triathlete. Personal coaching packages, self-guided plans and a free 20-minute consultation.',
+        'trenerstvo.html': 'Online triathlon, running and cycling coach: a sport scientist and professional triathlete. Personal training plans, plans from €49 and a free 20-minute consultation.',
         'partnerji.html': 'Sponsorship and partnerships with professional triathlete Matevž Nunar: international Ironman 70.3 and T100 races, content and joint activities.',
         'galerija.html': 'Photos of Matevž Nunar from races and training.',
         'kontakt.html': 'Contact for coaching, sponsorship and media: Matevž Nunar, professional triathlete and coach.',
@@ -351,7 +354,7 @@ def page_results():
 def page_coach():
     d = load('trenerstvo')
     pillars = ''.join(f'<li><b>{e(p["naslov"])}</b><span>{e(p["besedilo"])}</span></li>' for p in d['stebri'])
-    return page_hero(t('Trenerstvo'), d['naslov'], d['slika']) + f'''
+    return page_hero(d.get('nadnaslov') or t('Trenerstvo'), d['naslov'], d['slika']) + f'''
 <section><div class="wrap split">
   <div>
     <p class="eyebrow">{t('Trenerstvo')}</p><h2>{e(d['podnaslov'])}</h2>
@@ -400,6 +403,18 @@ def coach_offer(d):
   <div><p class="eyebrow">{t('Kako poteka')}</p><h2>{t('Od posveta do prvega plana')}</h2><ol class="steps">{steps}</ol></div>
   <div><p class="eyebrow">{t('Pogoji')}</p><h2>{t('Brez vezave')}</h2><div class="prose" style="margin-top:22px;color:var(--muted)">{paras(d.get('pogoji'))}</div></div>
 </div></section>'''
+    if d.get('vprasanja'):
+        qs = ''.join(f'<details class="faq-item"><summary>{e(q["vprasanje"])}</summary><div class="prose"><p>{e(q["odgovor"])}</p></div></details>'
+                     for q in d['vprasanja'])
+        ld = json.dumps({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
+            {'@type': 'Question', 'name': q['vprasanje'], 'acceptedAnswer': {'@type': 'Answer', 'text': q['odgovor']}}
+            for q in d['vprasanja']]}, ensure_ascii=False)
+        out += f'''
+<section id="vprasanja"><div class="wrap">
+  <p class="eyebrow">{t('Trenerstvo')}</p><h2>{e(d.get('vprasanja_naslov'))}</h2>
+  <div class="faq">{qs}</div>
+</div></section>
+<script type="application/ld+json">{ld}</script>'''
     if d.get('poziv'):
         out += f'''
 <section class="band"><div class="wrap">
@@ -563,7 +578,7 @@ def sitemap():
 
 def render(f):
     fn, title = BODIES[f]
-    title = f'{t(title)} · Matevž Nunar' if title else f"Matevž Nunar · {t('Profesionalni triatlonec in trener')}"
+    title = (f'{t(TITLE_OVERRIDE[f])} · Matevž Nunar' if f in TITLE_OVERRIDE else f'{t(title)} · Matevž Nunar') if title else f"Matevž Nunar · {t('Profesionalni triatlonec in trener')}"
     other = ('../' if LANG == 'en' else 'en/') + f
     desc = DESC[LANG].get(f) or t('Matevž Nunar, profesionalni triatlonec in trener.')
     alt = (f'<link rel="canonical" href="{url(f, LANG)}">\n'
