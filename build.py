@@ -531,6 +531,9 @@ HEAD_LINKS = lambda: f'''<link rel="preconnect" href="https://fonts.googleapis.c
 <link rel="stylesheet" href="{PREFIX}style.css">'''
 
 
+GSC_META = '<meta name="google-site-verification" content="tAp2WhsfYMvxifzTq38H6NqMHjYwJYqPmK_GqGrgkFU">\n'
+
+
 def person_ld():
     """Opis osebe za Google (strukturirani podatki), samo na naslovnici."""
     d = load('domov')
@@ -576,7 +579,7 @@ def render(f):
           f'<meta name="twitter:card" content="summary_large_image">\n')
     head = (f'<title>{e(title)}</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n'
             f'<meta name="description" content="{e(desc)}">\n'
-            f'{alt}{og}{person_ld() if f == "index.html" else ""}<link rel="icon" href="{PREFIX}img/logo-black.png">\n{THEME_HEAD}{HEAD_LINKS()}\n')
+            f'{GSC_META if f == "index.html" else ""}{alt}{og}{person_ld() if f == "index.html" else ""}<link rel="icon" href="{PREFIX}img/logo-black.png">\n{THEME_HEAD}{HEAD_LINKS()}\n')
     main = f'{nav(f)}\n<main>\n{fn()}\n</main>\n{footer()}\n'
     if ARTIFACT and f == 'index.html':
         return head + main
