@@ -3,6 +3,70 @@
   "slika": "img/ph-galerija.webp",
   "slike": [
     {
+      "slika": "img/g19.webp",
+      "opis": "Zmaga v Pegueri"
+    },
+    {
+      "slika": "img/g20.webp",
+      "opis": "Tek ob morju v Pegueri"
+    },
+    {
+      "slika": "img/g21.webp",
+      "opis": "Kronometrski položaj, Peguera"
+    },
+    {
+      "slika": "img/g22.webp",
+      "opis": "Na najvišji stopnički, Peguera"
+    },
+    {
+      "slika": "img/g23.webp",
+      "opis": "Zadnji metri do zmage"
+    },
+    {
+      "slika": "img/g24.webp",
+      "opis": "Portret med tekom"
+    },
+    {
+      "slika": "img/g25.webp",
+      "opis": "Trening na kronometrskem kolesu"
+    },
+    {
+      "slika": "img/g26.webp",
+      "opis": "Trije najboljši v cilju, Peguera"
+    },
+    {
+      "slika": "img/g27.webp",
+      "opis": "Peguera, tek v polnem zamahu"
+    },
+    {
+      "slika": "img/g28.webp",
+      "opis": "Peguera, tek proti cilju"
+    },
+    {
+      "slika": "img/g29.webp",
+      "opis": "Pred ciljnim lokom v Pegueri"
+    },
+    {
+      "slika": "img/g30.webp",
+      "opis": "Peguera, tek"
+    },
+    {
+      "slika": "img/g31.webp",
+      "opis": "Kolo med borovci na Mallorci"
+    },
+    {
+      "slika": "img/g32.webp",
+      "opis": "Peguera, tek skozi mesto"
+    },
+    {
+      "slika": "img/g33.webp",
+      "opis": "Prečkanje ciljne črte"
+    },
+    {
+      "slika": "img/g34.webp",
+      "opis": "Tek v zlati uri"
+    },
+    {
       "slika": "img/g1.webp",
       "opis": "Kronometer pod zasneženimi gorami"
     },
