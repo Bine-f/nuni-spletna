@@ -173,7 +173,6 @@ content:
           - { name: naslov, label: Korak, type: string }
           - { name: besedilo, label: Opis, type: string }
       - { name: pogoji, label: Pogoji (odstavke loči s prazno vrstico), type: text }
-      - { name: nadnaslov, label: Nadnaslov nad naslovom strani (pomembno za Google), type: string }
       - { name: vprasanja_naslov, label: Pogosta vprašanja (naslov), type: string }
       - name: vprasanja
         label: Pogosta vprašanja
@@ -355,7 +354,6 @@ content:
           - { name: naslov, label: Step, type: string }
           - { name: besedilo, label: Description, type: string }
       - { name: pogoji, label: Terms, type: text }
-      - { name: nadnaslov, label: Line above the page title (matters for Google), type: string }
       - { name: vprasanja_naslov, label: FAQ (title), type: string }
       - name: vprasanja
         label: FAQ
