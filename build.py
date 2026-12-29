@@ -75,6 +75,7 @@ def race_en(s):
 
 # Angleški prevodi fiksnih napisov. Besedila strani so v content/en/*.json.
 EN = {
+    'Matevž Nunar · Triatlon · Trenerstvo za vzdržljivostne športe': 'Matevž Nunar · Triathlon · Endurance sports coaching',
     'Trener za triatlon, tek in kolesarjenje': 'Triathlon, running and cycling coach',
     'Domov': 'Home', 'Moja zgodba': 'My story', 'Rezultati': 'Results', 'Trenerstvo': 'Coaching',
     'Partnerji': 'Partners', 'Galerija': 'Gallery', 'Kontakt': 'Contact', 'Meni': 'Menu',
@@ -105,7 +106,7 @@ EN = {
 
 SITE = 'https://matevznunar.si'
 # Opisi strani za Google (prikažejo se pod povezavo v zadetkih).
-TITLE_OVERRIDE = {'trenerstvo.html': 'Trener za triatlon, tek in kolesarjenje'}
+TITLE_OVERRIDE = {'trenerstvo.html': 'Matevž Nunar · Triatlon · Trenerstvo za vzdržljivostne športe'}
 
 DESC = {
     'sl': {
@@ -578,7 +579,7 @@ def sitemap():
 
 def render(f):
     fn, title = BODIES[f]
-    title = (f'{t(TITLE_OVERRIDE[f])} · Matevž Nunar' if f in TITLE_OVERRIDE else f'{t(title)} · Matevž Nunar') if title else f"Matevž Nunar · {t('Profesionalni triatlonec in trener')}"
+    title = (t(TITLE_OVERRIDE[f]) if f in TITLE_OVERRIDE else f'{t(title)} · Matevž Nunar') if title else f"Matevž Nunar · {t('Profesionalni triatlonec in trener')}"
     other = ('../' if LANG == 'en' else 'en/') + f
     desc = DESC[LANG].get(f) or t('Matevž Nunar, profesionalni triatlonec in trener.')
     alt = (f'<link rel="canonical" href="{url(f, LANG)}">\n'
